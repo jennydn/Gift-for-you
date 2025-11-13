@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오빠 이을영에게 💌</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom right, #ffeaf4, #fff9fb);
+    overflow-x: hidden;
+  }
+
+  .container {
+    text-align: center;
+    padding: 25px;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 24px;
+    color: #e36b8b;
+    margin-bottom: 20px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #f8bcd0; }
+    to { text-shadow: 0 0 15px #ff7ea8; }
+  }
+
+  button {
+    background-color: #ffb6c1;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  }
+
+  button:hover {
+    background-color: #ff8fa3;
+    transform: scale(1.05);
+  }
+
+  .message {
+    font-size: 17px;
+    color: #333;
+    line-height: 1.8;
+    white-space: pre-line;
+    margin: 20px auto;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(255, 192, 203, 0.3);
+    min-height: 240px;
+    display: none;
+  }
+
+  .translation {
+    font-size: 15px;
+    color: #444;
+    width: 90%;
+    margin: auto;
+    background: rgba(255,255,255,0.6);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+    box-shadow: 0 0 5px rgba(255,182,193,0.3);
+    display: none;
+  }
+
+  img {
+    width: 85%;
+    max-width: 300px;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .flower {
+    position: fixed;
+    top: -10px;
+    background: url('https://cdn-icons-png.flaticon.com/512/4150/4150897.png') no-repeat center;
+    background-size: contain;
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% {transform: translateY(0) rotate(0deg);}
+    100% {transform: translateY(100vh) rotate(360deg);}
+  }
+
+  audio {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>💐 오빠 이을영에게 💐</h1>
+
+  <button id="startBtn">💌 Gửi tặng lời chúc 💌</button>
+
+  <div class="message" id="koreanMessage"></div>
+  <div class="translation" id="vietnameseMessage"></div>
+
+  <img src="d1fd91f1-8ec5-4f97-bd3a-fd7e90ff19e5.png" alt="오빠 이을영">
+  <img src="b8933cfb-d210-424b-98ca-d9b4e77d7d4a.png" alt="오빠 이을영">
+</div>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.jsdelivr.net/gh/riamh/music-files@main/Paul%20Kim%20-%20Empty.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const koreanText = `얏! 제니가 주는 행복 비타민 도착!  
+남자의 날 축하해요 🎉  
+나타나 줘서 고마워요.  
+제 젊은 날의 한 조각이 되어줘서요.  
+당신 덕분에 매일 웃게 돼요 🙂  
+  
+🌸 작지만 진심을 담은 편지를 보낼게요.  
+당신이 오늘도 행복했으면 좋겠어요.  
+언제나 따뜻한 마음으로 곁에 있을게요 🌷  
+  
+— 제니가 💕`;
+
+  const vietnameseText = `Hii~ Vitamin hạnh phúc từ Jenny đã đến rồi!  
+Chúc mừng ngày của anh 🎉  
+Cảm ơn anh đã xuất hiện,  
+và trở thành một phần trong thanh xuân của em.  
+Nhờ có anh, mỗi ngày em đều mỉm cười 🙂  
+  
+Một lời chúc nhỏ nhưng đầy chân thành,  
+mong anh luôn hạnh phúc và ấm áp 💕  
+— Từ Jenny`;
+
+  let i = 0, j = 0;
+  const speed = 45;
+
+  const koreanEl = document.getElementById("koreanMessage");
+  const vietEl = document.getElementById("vietnameseMessage");
+  const audio = document.getElementById("bgm");
+  const startBtn = document.getElementById("startBtn");
+
+  startBtn.addEventListener("click", () => {
+    startBtn.style.display = "none";
+    koreanEl.style.display = "block";
+    audio.play();
+    typeKorean();
+  });
+
+  function typeKorean() {
+    if (i < koreanText.length) {
+      koreanEl.innerHTML += koreanText.charAt(i);
+      i++;
+      setTimeout(typeKorean, speed);
+    } else {
+      setTimeout(() => {
+        vietEl.style.display = "block";
+        typeVietnamese();
+      }, 1000);
+    }
+  }
+
+  function typeVietnamese() {
+    if (j < vietnameseText.length) {
+      vietEl.innerHTML += vietnameseText.charAt(j);
+      j++;
+      setTimeout(typeVietnamese, 30);
+    }
+  }
+
+  // Hoa rơi
+  function createFlower() {
+    const flower = document.createElement('div');
+    flower.classList.add('flower');
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    flower.style.opacity = Math.random();
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 6000);
+  }
+  setInterval(createFlower, 300);
+</script>
+
+</body>
+</html>
